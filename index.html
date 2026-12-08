@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم الأسرار والمفاجآت | لولو</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#080507',
+                        burgundy: {
+                            950: '#1a050b',
+                            900: '#2d0812',
+                            800: '#4a0d1d',
+                            700: '#6b142b',
+                            600: '#8f1d3b',
+                        },
+                        gold: {
+                            100: '#fbf5d9',
+                            200: '#f5e4a3',
+                            300: '#edd06c',
+                            400: '#e2b83b',
+                            500: '#d4af37',
+                            600: '#aa8822',
+                            700: '#806316',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                        calligraphy: ['Aref Ruqaa', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-gold': 'pulseGold 3s infinite',
+                        'spin-slow': 'spin 25s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        pulseGold: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(212, 175, 55, 0.25)' },
+                            '50%': { boxShadow: '0 0 35px rgba(212, 175, 55, 0.65)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تخصيص شريط التمرير والتأثيرات البصرية الفاخرة */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080507;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a0d1d;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        body {
+            background-color: #080507;
+            color: #fbf5d9;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* تدرج الخلفية الملكي */
+        .royal-bg {
+            background: radial-gradient(circle at 50% 0%, #2d0812 0%, #120408 45%, #080507 100%);
+        }
+
+        /* تأثير الزجاج الفاخر */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(45, 8, 18, 0.45) 0%, rgba(12, 5, 8, 0.85) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 25px 60px rgba(74, 13, 29, 0.45), 0 0 25px rgba(212, 175, 55, 0.2);
+        }
+
+        /* نص ذهبي متدرج */
+        .text-gold-gradient {
+            background: linear-gradient(to bottom, #fbf5d9 0%, #e2b83b 50%, #aa8822 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* انتقالات سينمائية بين العوالم */
+        .world-section {
+            display: none;
+            opacity: 0;
+            transform: scale(0.98) translateY(15px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .world-section.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* ستارة الانتقال السينمائي */
+        #cinematic-curtain {
+            pointer-events: none;
+            transition: opacity 0.55s ease-in-out;
+        }
+
+        /* مؤثرات الصندوق الخشبي */
+        .wood-texture {
+            background: repeating-linear-gradient(
+                45deg,
+                #24090e,
+                #24090e 10px,
+                #1b060a 10px,
+                #1b060a 20px
+            );
+        }
+
+        /* الأظرف والختم الشمعي */
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* الباب السري ثلاثي الأبعاد بالـ CSS */
+        .door-container {
+            perspective: 1400px;
+        }
+        .door-leaf {
+            transform-origin: right center;
+            transition: transform 2.2s cubic-bezier(0.25, 1, 0.35, 1);
+            transform-style: preserve-3d;
+        }
+        .door-opened .door-leaf {
+            transform: rotateY(-115deg);
+        }
+
+        /* جزيئات متطايرة */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.1; transform: scale(0.8); }
+            50% { opacity: 0.9; transform: scale(1.2); }
+        }
+        .sparkle-dot {
+            animation: sparkle var(--duration, 4s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+    </style>
+</head>
+<body class="royal-bg min-h-screen font-sans selection:bg-gold-500 selection:text-obsidian">
+
+    <!-- ستارة الانتقال السينمائي بين العوالم -->
+    <div id="cinematic-curtain" class="fixed inset-0 z-50 bg-obsidian opacity-0 flex items-center justify-center">
+        <div class="text-center">
+            <div class="w-16 h-16 border-2 border-gold-500/40 border-t-gold-400 rounded-full animate-spin mx-auto mb-4"></div>
+            <p id="curtain-text" class="font-calligraphy text-2xl text-gold-300 tracking-wide">يُفتح الآن عالم جديد...</p>
+        </div>
+    </div>
+
+    <!-- خلفية الجزيئات الذهبية الخفيفة -->
+    <div id="ambient-particles" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- الشريط العلوي والتقدم -->
+    <header class="sticky top-0 z-40 border-b border-gold-500/20 bg-obsidian/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- الشعار والعودة للبوابة الرئيسية -->
+            <button onclick="switchWorld('hub')" class="flex items-center gap-3 group text-right focus:outline-none">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-burgundy-700 to-obsidian border border-gold-500/50 flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+                    <i class="fa-solid fa-crown text-gold-400 text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="font-calligraphy text-xl sm:text-2xl text-gold-gradient leading-none">عالم لولو</h1>
+                    <p class="text-[11px] text-gold-200/60 mt-0.5">مملكة الأسرار والمفاجآت</p>
+                </div>
+            </button>
+
+            <!-- شريط التقدم والصوت -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <!-- مؤشر الأسرار المكتشفة -->
+                <div class="flex items-center gap-2.5 bg-burgundy-950/80 border border-gold-500/25 px-3.5 py-1.5 rounded-full">
+                    <i class="fa-solid fa-key text-gold-400 text-xs"></i>
+                    <span class="text-xs text-gold-100/80 hidden sm:inline">الاكتشافات:</span>
+                    <div class="w-20 sm:w-28 h-2 bg-obsidian rounded-full overflow-hidden border border-gold-500/20">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-gold-300 to-gold-600 transition-all duration-700" style="width: 0%"></div>
+                    </div>
+                    <span id="progress-text" class="text-xs font-bold text-gold-300">0/7</span>
+                </div>
+
+                <!-- زر الصوت التفاعلي -->
+                <button id="sound-toggle" onclick="toggleAudio()" title="تفعيل المؤثرات الصوتية" class="w-9 h-9 rounded-full border border-gold-500/30 bg-burgundy-950/60 hover:bg-burgundy-800/60 text-gold-300 flex items-center justify-center transition">
+                    <i id="sound-icon" class="fa-solid fa-volume-xmark text-sm"></i>
+                </button>
+
+                <!-- زر العودة للبوابة (يظهر داخل العوالم) -->
+                <button id="back-to-hub-btn" onclick="switchWorld('hub')" class="hidden items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-200 text-xs sm:text-sm transition">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>خريطة العوالم</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- =========================================================
+             البوابة الرئيسية: خريطة العوالم السبعة (HUB)
+        ========================================================= -->
+        <section id="world-hub" class="world-section active">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-900/50 border border-gold-500/30 text-gold-300 text-xs mb-4">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>عالمٌ خُلق من أجلكِ وحدكِ يا لولو</span>
+                </div>
+                <h2 class="font-calligraphy text-4xl sm:text-6xl text-gold-gradient mb-4 leading-tight">عالم الأسرار والمفاجآت</h2>
+                <p class="text-gold-100/75 text-base sm:text-lg leading-relaxed font-light">
+                    هنا سبعة أبوابٍ لعوالم خفية، في كل زاويةٍ منها أثرٌ منكِ، وذكرى، ورسالة لم تُكتب إلا لعينيكِ. تجوّلي كما تشائين، فكل خطوةٍ هنا تكشف سرًا جديدًا.
+                </p>
+            </div>
+
+            <!-- شبكة العوالم السبعة -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. صندوق أسراري -->
+                <div onclick="switchWorld('box')" class="glass-card rounded-2xl p-6 cursor-pointer group relative overflow-hidden transition-all duration-500 hover:-translate-y-1.5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-burgundy-900/80 border border-gold-500/40 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <span id="badge-box" class="text-xs px-3 py-1 rounded-full bg-obsidian/70 border border-gold-500/20 text-gold-300/70">مُغلق بلُغز</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gold-200 mb-2 group-hover:text-gold-400 transition">١. صندوق أسراري</h3>
+                    <p class="text-sm text-gold-100/65 leading-relaxed mb-4">صندوق خشبي مُطعم بالذهب يحرس اعترافاتٍ وأسرارًا تنتظر من يفك شيفرتها.</p>
+                    <div class="flex items-center text-xs text-gold-400 font-medium gap-1.5">
+                        <span>افتحي الصندوق</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- 2. نجمة باسمكِ -->
+                <div onclick="switchWorld('stars')" class="glass-card rounded-2xl p-6 cursor-pointer group relative overflow-hidden transition-all duration-500 hover:-translate-y-1.5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-burgundy-900/80 border border-gold-500/40 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span id="badge-stars" class="text-xs px-3 py-1 rounded-full bg-obsidian/70 border border-gold-500/20 text-gold-300/70">سماء ثلاثية الأبعاد</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gold-200 mb-2 group-hover:text-gold-400 transition">٢. نجمة باسمكِ</h3>
+                    <p class="text-sm text-gold-100/65 leading-relaxed mb-4">قبة سماوية ليلية تتلألأ فيها الكوكبات، وبينها نجمةٌ تحمل اسمكِ وتُضيء لأجلكِ.</p>
+                    <div class="flex items-center text-xs text-gold-400 font-medium gap-1.5">
+                        <span>تأمّلي السماء</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- 3. لو عاد الزمن -->
+                <div onclick="switchWorld('time')" class="glass-card rounded-2xl p-6 cursor-pointer group relative overflow-hidden transition-all duration-500 hover:-translate-y-1.5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-burgundy-900/80 border border-gold-500/40 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <span id="badge-time" class="text-xs px-3 py-1 rounded-full bg-obsidian/70 border border-gold-500/20 text-gold-300/70">آلة الذكريات</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gold-200 mb-2 group-hover:text-gold-400 transition">٣. لو عاد الزمن</h3>
+                    <p class="text-sm text-gold-100/65 leading-relaxed mb-4">ساعة أثرية ذهبية؛ حرّكي عقاربها لتعودي إلى محطاتٍ لا تُنسى ورسائل عبر الزمن.</p>
+                    <div class="flex items-center text-xs text-gold-400 font-medium gap-1.5">
+                        <span>أديري العقارب</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- 4. رسائل لم تُرسل -->
+                <div onclick="switchWorld('letters')" class="glass-card rounded-2xl p-6 cursor-pointer group relative overflow-hidden transition-all duration-500 hover:-translate-y-1.5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-burgundy-900/80 border border-gold-500/40 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                        </div>
+                        <span id="badge-letters" class="text-xs px-3 py-1 rounded-full bg-obsidian/70 border border-gold-500/20 text-gold-300/70">٥ أظرف مختومة</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gold-200 mb-2 group-hover:text-gold-400 transition">٤. رسائل لم تُرسل</h3>
+                    <p class="text-sm text-gold-100/65 leading-relaxed mb-4">أظرف فاخرة مختومة بالشمع الأحمر، تضم كلماتٍ كانت تنتظر اللحظة المناسبة.</p>
+                    <div class="flex items-center text-xs text-gold-400 font-medium gap-1.5">
+                        <span>افتحي الأظرف</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- 5. مكتبة لولو -->
+                <div onclick="switchWorld('library')" class="glass-card rounded-2xl p-6 cursor-pointer group relative overflow-hidden transition-all duration-500 hover:-translate-y-1.5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-burgundy-900/80 border border-gold-500/40 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </div>
+                        <span id="badge-library" class="text-xs px-3 py-1 rounded-full bg-obsidian/70 border border-gold-500/20 text-gold-300/70">مكتبة دافئة</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gold-200 mb-2 group-hover:text-gold-400 transition">٥. مكتبة لولو</h3>
+                    <p class="text-sm text-gold-100/65 leading-relaxed mb-4">رفوف من خشب الأبنوس والذهب، كل كتابٍ فيها يروي فصلًا أدبيًا عنكِ.</p>
+                    <div class="flex items-center text-xs text-gold-400 font-medium gap-1.5">
+                        <span>ادخلي المكتبة</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- 6. ألف لحظة -->
+                <div onclick="switchWorld('moments')" class="glass-card rounded-2xl p-6 cursor-pointer group relative overflow-hidden transition-all duration-500 hover:-translate-y-1.5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-burgundy-900/80 border border-gold-500/40 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <span id="badge-moments" class="text-xs px-3 py-1 rounded-full bg-obsidian/70 border border-gold-500/20 text-gold-300/70">تفاصيل صغيرة</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gold-200 mb-2 group-hover:text-gold-400 transition">٦. ألف لحظة</h3>
+                    <p class="text-sm text-gold-100/65 leading-relaxed mb-4">تفاصيل عابرة ولحظات صادقة أحببتها فيكِ، تُروى لكِ بطاقةً تلو الأخرى.</p>
+                    <div class="flex items-center text-xs text-gold-400 font-medium gap-1.5">
+                        <span>اقرئي اللحظات</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- 7. الباب الذي لا يفتحه سواكِ (يمتد على كامل العرض في الشاشات الكبيرة) -->
+                <div onclick="switchWorld('door')" class="md:col-span-2 lg:col-span-3 glass-card rounded-2xl p-7 cursor-pointer group relative overflow-hidden border-gold-500/40 transition-all duration-500 hover:-translate-y-1.5">
+                    <div class="absolute inset-0 bg-gradient-to-r from-burgundy-900/40 via-transparent to-gold-500/10 opacity-60 group-hover:opacity-100 transition"></div>
+                    <div class="relative flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="flex items-center gap-5 text-center sm:text-right flex-col sm:flex-row">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-500/20 to-burgundy-900 border border-gold-400/60 flex items-center justify-center text-gold-300 text-2xl shadow-lg animate-pulse-gold">
+                                <i class="fa-solid fa-door-closed"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-center sm:justify-start gap-2 mb-1">
+                                    <span class="text-xs text-gold-400 tracking-wider uppercase">الخاتمة الكبرى</span>
+                                    <span id="badge-door" class="text-xs px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-200 border border-gold-500/30">بانتظار خطواتكِ</span>
+                                </div>
+                                <h3 class="font-calligraphy text-3xl text-gold-gradient mb-1">٧. الباب الذي لا يفتحه سواكِ</h3>
+                                <p class="text-sm text-gold-100/75 max-w-2xl">في نهاية الممر الليلي، يقف بابٌ مزخرف بالذهب والورود؛ لا يستجيب إلا لملامستكِ ليُكشف ما وراءه.</p>
+                            </div>
+                        </div>
+                        <div class="px-5 py-2.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-200 text-sm font-medium group-hover:bg-gold-500 group-hover:text-obsidian transition flex items-center gap-2 shrink-0">
+                            <span>اسلكي الممر</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             العالم 1: صندوق أسراري
+        ========================================================= -->
+        <section id="world-box" class="world-section">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-8">
+                    <span class="text-xs text-gold-400 tracking-widest">العالم الأول</span>
+                    <h2 class="font-calligraphy text-4xl sm:text-5xl text-gold-gradient mt-1">صندوق أسراري</h2>
+                    <p class="text-gold-100/70 text-sm mt-2">صندوقٌ من خشب الورد والذهب، لا يُفتح إلا لمن تعرف الإجابة.</p>
+                </div>
+
+                <!-- الصندوق التفاعلي -->
+                <div id="secret-box-container" class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden transition-all duration-1000">
+                    <!-- وهج ذهبي يظهر عند الفتح -->
+                    <div id="box-golden-glow" class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(226,184,59,0.35)_0%,transparent_70%)] opacity-0 pointer-events-none transition-opacity duration-1000"></div>
+
+                    <!-- مرحلة القفل واللغز -->
+                    <div id="box-locked-view" class="relative z-10 text-center">
+                        <div class="w-28 h-28 mx-auto mb-6 rounded-2xl wood-texture border-2 border-gold-500/60 shadow-[0_0_40px_rgba(212,175,55,0.2)] flex items-center justify-center relative">
+                            <div class="absolute inset-1.5 border border-gold-400/30 rounded-xl"></div>
+                            <i class="fa-solid fa-lock text-4xl text-gold-400 animate-pulse"></i>
+                        </div>
+
+                        <div class="bg-obsidian/60 border border-gold-500/25 rounded-2xl p-5 max-w-lg mx-auto mb-6">
+                            <p class="text-xs text-gold-400 mb-2"><i class="fa-solid fa-scroll ml-1"></i> لُغز القفل الذهبي:</p>
+                            <p class="font-serif text-xl sm:text-2xl text-gold-100 leading-relaxed">
+                                «أربعة حروفٍ إذا اجتمعت أضاءت هذا المكان، وهي اسمُ صاحبةِ هذا العالم ومفتاحُ كل أسراره.. فمن هي؟»
+                            </p>
+                        </div>
+
+                        <!-- خيارات الإجابة أو الإدخال -->
+                        <div class="max-w-md mx-auto space-y-4">
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <button onclick="checkBoxRiddle('لولو')" class="px-6 py-2.5 rounded-xl bg-burgundy-900/80 hover:bg-gold-500 hover:text-obsidian border border-gold-500/40 text-gold-200 font-bold transition">لولو</button>
+                                <button onclick="checkBoxRiddle('القمر')" class="px-6 py-2.5 rounded-xl bg-burgundy-900/80 hover:bg-burgundy-700 border border-gold-500/20 text-gold-200/80 transition">القمر</button>
+                                <button onclick="checkBoxRiddle('الذهب')" class="px-6 py-2.5 rounded-xl bg-burgundy-900/80 hover:bg-burgundy-700 border border-gold-500/20 text-gold-200/80 transition">الذهب</button>
+                            </div>
+                            <p id="box-riddle-feedback" class="text-sm text-rose-400 h-5"></p>
+                        </div>
+                    </div>
+
+                    <!-- مرحلة فتح الصندوق وظهور الأسرار -->
+                    <div id="box-unlocked-view" class="hidden relative z-10">
+                        <div class="text-center mb-8">
+                            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-xs mb-3">
+                                <i class="fa-solid fa-unlock-keyhole"></i>
+                                <span>انفكّ القفل الذهبي بنجاح</span>
+                            </div>
+                            <h3 class="font-serif text-3xl text-gold-200">أسرارٌ كانت محفوظةً لكِ</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="secrets-list">
+                            <!-- تُملأ عبر JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             العالم 2: نجمة باسمكِ (Three.js 3D Sky)
+        ========================================================= -->
+        <section id="world-stars" class="world-section">
+            <div class="text-center mb-6">
+                <span class="text-xs text-gold-400 tracking-widest">العالم الثاني</span>
+                <h2 class="font-calligraphy text-4xl sm:text-5xl text-gold-gradient mt-1">نجمة باسمكِ</h2>
+                <p class="text-gold-100/70 text-sm mt-2">حرّكي السماء بأصابعكِ أو الفأرة، واضغطي على النجوم المتلألئة — وابحثي عن نجمتكِ الذهبية «لولو».</p>
+            </div>
+
+            <div class="relative w-full h-[65vh] min-h-[430px] rounded-3xl overflow-hidden border border-gold-500/35 shadow-2xl bg-obsidian">
+                <!-- حاوية Three.js -->
+                <div id="star-canvas-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+                <!-- أزرار سريعة للنجوم -->
+                <div class="absolute top-4 right-4 flex flex-wrap gap-2 z-10">
+                    <button onclick="focusLuluStar()" class="px-4 py-2 rounded-full bg-gold-500/25 hover:bg-gold-500 hover:text-obsidian backdrop-blur-md border border-gold-400/60 text-gold-200 text-xs font-bold transition flex items-center gap-1.5 shadow-lg">
+                        <i class="fa-solid fa-star text-gold-300"></i>
+                        <span>اذهبي إلى نجمة «لولو»</span>
+                    </button>
+                </div>
+
+                <!-- بطاقة عرض رسالة النجمة المختارة -->
+                <div id="star-message-card" class="absolute bottom-5 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[480px] glass-card rounded-2xl p-5 border-gold-400/50 transition-all duration-500 transform translate-y-2 opacity-95">
+                    <div class="flex items-center justify-between mb-2">
+                        <span id="star-name-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/40">
+                            <i class="fa-solid fa-sparkles ml-1"></i> اختاري نجمة من السماء
+                        </span>
+                        <span id="star-coords" class="text-[11px] text-gold-200/50 font-mono">✨ 3D SKY</span>
+                    </div>
+                    <p id="star-message-text" class="font-serif text-lg sm:text-xl text-gold-100 leading-relaxed">
+                        كل نجمةٍ في هذه السماء تحمل همسةً خاصة، والنجمة الأكثر توهجًا في المنتصف تحمل اسمكِ يا لولو.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             العالم 3: لو عاد الزمن
+        ========================================================= -->
+        <section id="world-time" class="world-section">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-8">
+                    <span class="text-xs text-gold-400 tracking-widest">العالم الثالث</span>
+                    <h2 class="font-calligraphy text-4xl sm:text-5xl text-gold-gradient mt-1">لو عاد الزمن</h2>
+                    <p class="text-gold-100/70 text-sm mt-2">اختاري محطةً من محطات الساعة الأثرية أو حرّكي العقارب لتقرئي رسالة ذلك الوقت.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- الساعة الأثرية -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-gradient-to-b from-burgundy-950 to-obsidian border-4 border-gold-500/70 shadow-[0_0_50px_rgba(212,175,55,0.25)] flex items-center justify-center">
+                            <!-- حلقة داخلية مزخرفة -->
+                            <div class="absolute inset-3 rounded-full border border-dashed border-gold-400/40"></div>
+                            <div class="absolute inset-7 rounded-full border border-gold-500/20"></div>
+
+                            <!-- علامات الساعات -->
+                            <span class="absolute top-3 text-gold-300 font-serif font-bold text-lg">XII</span>
+                            <span class="absolute bottom-3 text-gold-300 font-serif font-bold text-lg">VI</span>
+                            <span class="absolute right-4 text-gold-300 font-serif font-bold text-lg">III</span>
+                            <span class="absolute left-4 text-gold-300 font-serif font-bold text-lg">IX</span>
+
+                            <!-- عقرب الساعات -->
+                            <div id="clock-hour-hand" class="absolute w-1.5 h-20 bg-gradient-to-t from-gold-600 to-gold-200 rounded-full origin-bottom bottom-1/2 transition-transform duration-700 ease-out" style="transform: rotate(0deg);"></div>
+                            <!-- عقرب الدقائق -->
+                            <div id="clock-minute-hand" class="absolute w-1 h-28 bg-gradient-to-t from-gold-500 to-gold-100 rounded-full origin-bottom bottom-1/2 transition-transform duration-1000 ease-out" style="transform: rotate(45deg);"></div>
+                            <!-- مركز الساعة -->
+                            <div class="w-4 h-4 rounded-full bg-gold-300 border-2 border-obsidian z-10 shadow"></div>
+                        </div>
+
+                        <!-- أزرار تحريك العقارب -->
+                        <div class="flex flex-wrap justify-center gap-2 mt-6">
+                            <button onclick="selectTimeEra(0)" id="era-btn-0" class="era-btn px-3.5 py-1.5 rounded-full text-xs border border-gold-500/40 bg-gold-500 text-obsidian font-bold transition">البداية</button>
+                            <button onclick="selectTimeEra(1)" id="era-btn-1" class="era-btn px-3.5 py-1.5 rounded-full text-xs border border-gold-500/30 bg-burgundy-950/70 text-gold-200 hover:border-gold-400 transition">أول ضحكة</button>
+                            <button onclick="selectTimeEra(2)" id="era-btn-2" class="era-btn px-3.5 py-1.5 rounded-full text-xs border border-gold-500/30 bg-burgundy-950/70 text-gold-200 hover:border-gold-400 transition">أيام الهدوء</button>
+                            <button onclick="selectTimeEra(3)" id="era-btn-3" class="era-btn px-3.5 py-1.5 rounded-full text-xs border border-gold-500/30 bg-burgundy-950/70 text-gold-200 hover:border-gold-400 transition">اللحظة الحاضرة</button>
+                            <button onclick="selectTimeEra(4)" id="era-btn-4" class="era-btn px-3.5 py-1.5 rounded-full text-xs border border-gold-500/30 bg-burgundy-950/70 text-gold-200 hover:border-gold-400 transition">الغد القادم</button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة الذكرى والرسالة -->
+                    <div class="lg:col-span-7">
+                        <div class="glass-card rounded-3xl p-7 sm:p-9 border-gold-500/35 relative">
+                            <div class="flex items-center justify-between border-b border-gold-500/20 pb-4 mb-5">
+                                <div>
+                                    <span id="time-era-subtitle" class="text-xs text-gold-400 block mb-1">المحطة الأولى</span>
+                                    <h3 id="time-era-title" class="font-serif text-2xl sm:text-3xl font-bold text-gold-100">حين التقى الوقت بكِ</h3>
+                                </div>
+                                <i class="fa-solid fa-hourglass-half text-2xl text-gold-400/70"></i>
+                            </div>
+                            <p id="time-era-message" class="font-serif text-xl text-gold-100/90 leading-loose mb-6">
+                                لو عاد الزمن إلى تلك اللحظة الأولى، لاخترتُ الطريق ذاته، والخطوات ذاتها، فقط لأصل إلى اللحظة التي عرفتُكِ فيها. بعض الأشخاص لا يمرّون في الوقت، بل يصنعون للوقت معنى.
+                            </p>
+                            <div class="bg-obsidian/50 rounded-xl p-4 border border-gold-500/15 flex items-center gap-3">
+                                <i class="fa-solid fa-quote-right text-gold-400"></i>
+                                <p id="time-era-quote" class="text-xs sm:text-sm text-gold-300/85 italic">«الوقت معكِ لا يُقاس بالساعات، بل بمدى الطمأنينة التي يتركها في القلب.»</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             العالم 4: رسائل لم تُرسل
+        ========================================================= -->
+        <section id="world-letters" class="world-section">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-xs text-gold-400 tracking-widest">العالم الرابع</span>
+                    <h2 class="font-calligraphy text-4xl sm:text-5xl text-gold-gradient mt-1">رسائل لم تُرسل</h2>
+                    <p class="text-gold-100/70 text-sm mt-2">خمسة أظرفٍ مختومة بالشمع الأحمر؛ اضغطي على أي ظرفٍ لتكسري الختم وتقرئي ما بداخله.</p>
+                </div>
+
+                <!-- شبكة الأظرف الخمسة -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="envelopes-grid">
+                    <!-- تُبنى عبر JS -->
+                </div>
+            </div>
+
+            <!-- نافذة قراءة الرسالة السينمائية (Modal) -->
+            <div id="letter-modal" class="fixed inset-0 z-50 bg-obsidian/90 backdrop-blur-md hidden items-center justify-center p-4">
+                <div class="max-w-xl w-full bg-gradient-to-b from-[#240910] to-[#120408] border-2 border-gold-500/50 rounded-3xl p-6 sm:p-10 relative shadow-[0_0_80px_rgba(212,175,55,0.25)] transform transition-all">
+                    <button onclick="closeLetterModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-obsidian/70 border border-gold-500/30 text-gold-300 hover:bg-gold-500 hover:text-obsidian flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                    <div class="text-center border-b border-gold-500/20 pb-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-burgundy-800 border border-gold-400/50 mx-auto mb-3 flex items-center justify-center text-gold-300 shadow">
+                            <i class="fa-solid fa-feather"></i>
+                        </div>
+                        <span class="text-xs text-gold-400">رسالة خاصة إلى لولو</span>
+                        <h3 id="modal-letter-title" class="font-calligraphy text-3xl text-gold-200 mt-1">عنوان الرسالة</h3>
+                    </div>
+
+                    <div class="max-h-[55vh] overflow-y-auto px-2">
+                        <p id="modal-letter-body" class="font-serif text-xl sm:text-2xl text-gold-100/95 leading-loose whitespace-pre-line text-justify"></p>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-gold-500/15 flex justify-between items-center text-xs text-gold-300/70">
+                        <span>مُوقّع: من يكتب لكِ دائمًا</span>
+                        <button onclick="closeLetterModal()" class="px-5 py-2 rounded-full bg-gold-500/20 hover:bg-gold-500 hover:text-obsidian border border-gold-500/40 text-gold-200 font-medium transition">طيّ الرسالة</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             العالم 5: مكتبة لولو
+        ========================================================= -->
+        <section id="world-library" class="world-section">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-xs text-gold-400 tracking-widest">العالم الخامس</span>
+                    <h2 class="font-calligraphy text-4xl sm:text-5xl text-gold-gradient mt-1">مكتبة لولو</h2>
+                    <p class="text-gold-100/70 text-sm mt-2">زاوية دافئة من الخشب والضوء الذهبي؛ اسحبي أي كتابٍ من الرف لتتصفحي صفحاته.</p>
+                </div>
+
+                <!-- رفوف الكتب الفاخرة -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border-gold-500/30 mb-8">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6" id="bookshelf-grid">
+                        <!-- الكتب تُبنى عبر JS -->
+                    </div>
+                    <!-- حافة الرف الخشبي -->
+                    <div class="h-4 mt-4 rounded-lg bg-gradient-to-r from-obsidian via-burgundy-800 to-obsidian border-t border-gold-500/40 shadow-lg"></div>
+                </div>
+
+                <!-- منطقة القراءة المفتوحة -->
+                <div id="book-reader" class="glass-card rounded-3xl p-7 sm:p-10 border-gold-400/40 relative">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold-500/20 pb-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-book-open text-gold-400 text-xl"></i>
+                            <div>
+                                <h3 id="book-title" class="font-serif text-2xl sm:text-3xl font-bold text-gold-200">كتاب: ملامح النور</h3>
+                                <span id="book-chapter" class="text-xs text-gold-400">الفصل الأول • قراءة هادئة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-obsidian/60 border border-gold-500/20 text-gold-300/80">مكتبة لولو الخاصة</span>
+                    </div>
+                    <p id="book-content" class="font-serif text-xl text-gold-100/90 leading-loose">
+                        في ركنٍ هادئ من هذا العالم، هناك أرواحٌ تشبه الكتب النادرة؛ كلما اقتربتَ منها اكتشفتَ لغةً أكثر رقة، ومعانيَ لا تُشبه ضجيج العابرين. أنتِ يا لولو تشبهين تلك الصفحات التي يُعاد قراءتها بشغفٍ في كل مرة.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             العالم 6: ألف لحظة
+        ========================================================= -->
+        <section id="world-moments" class="world-section">
+            <div class="max-w-2xl mx-auto text-center">
+                <span class="text-xs text-gold-400 tracking-widest">العالم السادس</span>
+                <h2 class="font-calligraphy text-4xl sm:text-5xl text-gold-gradient mt-1 mb-2">ألف لحظة</h2>
+                <p class="text-gold-100/70 text-sm mb-8">تفاصيل صغيرة ولحظاتٌ صادقة أحببتُها فيكِ، بدون تكلّف أو تكرار.</p>
+
+                <!-- بطاقة اللحظة الواحدة -->
+                <div id="moment-card" class="glass-card rounded-3xl p-8 sm:p-12 border-gold-500/40 min-h-[270px] flex flex-col justify-between relative overflow-hidden transition-all duration-500">
+                    <div class="flex justify-between items-center text-xs text-gold-400/80 mb-6">
+                        <span id="moment-counter" class="px-3 py-1 rounded-full bg-obsidian/60 border border-gold-500/25">اللحظة ١ من ١٥</span>
+                        <i class="fa-solid fa-sparkles text-gold-400"></i>
+                    </div>
+
+                    <p id="moment-text" class="font-serif text-2xl sm:text-3xl text-gold-100 leading-relaxed my-auto transition-opacity duration-300">
+                        «أحبُّ الطريقة التي يهدأ بها المكان بمجرد حضوركِ، وكأنكِ تملكين قدرةً خفية على ترتيب الفوضى بلطف.»
+                    </p>
+
+                    <div class="mt-8 pt-5 border-t border-gold-500/15 flex justify-center">
+                        <button onclick="nextMoment()" class="px-7 py-3 rounded-full bg-gradient-to-r from-burgundy-800 to-burgundy-700 hover:from-gold-500 hover:to-gold-400 hover:text-obsidian border border-gold-400/50 text-gold-100 font-bold text-sm shadow-lg transition-all flex items-center gap-2.5 active:scale-95">
+                            <span>اللحظة التالية</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             العالم 7: الباب الذي لا يفتحه سواكِ
+        ========================================================= -->
+        <section id="world-door" class="world-section">
+            <div class="max-w-3xl mx-auto text-center">
+                <span class="text-xs text-gold-400 tracking-widest">العالم السابع • الخاتمة</span>
+                <h2 class="font-calligraphy text-4xl sm:text-5xl text-gold-gradient mt-1 mb-2">الباب الذي لا يفتحه سواكِ</h2>
+                <p class="text-gold-100/70 text-sm mb-8">اقتربي من الباب المزخرف بالذهب والورود، ثم المسيه ليُفتح لكِ.</p>
+
+                <!-- ممر الباب التفاعلي -->
+                <div id="corridor-area" onmousemove="illuminateDoor()" ontouchstart="illuminateDoor()" class="relative rounded-3xl p-6 sm:p-12 bg-gradient-to-b from-obsidian via-[#170409] to-obsidian border border-gold-500/30 overflow-hidden shadow-2xl">
+                    <!-- إضاءة الممر التدريجية -->
+                    <div id="corridor-light" class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.28)_0%,transparent_65%)] opacity-15 transition-opacity duration-1000 pointer-events-none"></div>
+
+                    <!-- إطار الباب -->
+                    <div id="final-door-frame" onclick="openFinalDoor()" class="door-container relative w-60 sm:w-72 h-80 sm:h-96 mx-auto rounded-t-full border-4 border-gold-500/70 bg-obsidian shadow-[0_0_50px_rgba(0,0,0,0.9)] cursor-pointer group">
+                        
+                        <!-- المفاجأة خلف الباب (تظهر عند الفتح) -->
+                        <div class="absolute inset-0 rounded-t-full bg-gradient-to-b from-gold-200/20 via-burgundy-900/90 to-obsidian flex flex-col items-center justify-center p-5 text-center">
+                            <i class="fa-solid fa-crown text-4xl text-gold-300 mb-3 animate-bounce"></i>
+                            <h4 class="font-calligraphy text-2xl text-gold-200 mb-2">لأنكِ لولو..</h4>
+                            <p class="font-serif text-sm sm:text-base text-gold-100/90 leading-relaxed">
+                                كل هذه العوالم السبعة لم تكن سوى مرآة صغيرة لمكانتكِ. أنتِ أجمل سرٍّ وأصدق حكاية، وسيبقى هذا المكان مفتوحًا لكِ دائمًا.
+                            </p>
+                        </div>
+
+                        <!-- ضلفة الباب المزخرفة -->
+                        <div class="door-leaf absolute inset-0 rounded-t-full bg-gradient-to-b from-burgundy-900 via-[#2a0710] to-obsidian border border-gold-400/40 flex flex-col items-center justify-between p-6 shadow-2xl">
+                            <!-- زخرفة علوية -->
+                            <div class="w-20 h-20 rounded-full border border-gold-400/50 flex items-center justify-center mt-4 bg-obsidian/40">
+                                <i class="fa-solid fa-spa text-2xl text-gold-400 group-hover:rotate-45 transition-transform duration-700"></i>
+                            </div>
+
+                            <!-- اسم لولو محفور -->
+                            <div class="text-center">
+                                <span class="font-calligraphy text-3xl text-gold-gradient block">لولو</span>
+                                <span class="text-[10px] text-gold-300/60 tracking-widest uppercase mt-1 block">المسِي الباب للفتح</span>
+                            </div>
+
+                            <!-- مقبض الباب الذهبي -->
+                            <div class="w-full flex justify-start pl-3 mb-10">
+                                <div class="w-5 h-5 rounded-full bg-gradient-to-br from-gold-200 to-gold-600 shadow-[0_0_15px_#d4af37] group-hover:scale-125 transition"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- رسالة التفاعل أسفل الباب -->
+                    <p id="door-status-text" class="relative z-10 mt-6 text-sm text-gold-300/80 font-serif">
+                        <i class="fa-solid fa-wand-magic-sparkles ml-1 text-gold-400"></i>
+                        تزداد إضاءة الممر كلما اقتربتِ.. اضغطي على الباب لفتحه.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل بسيط مع زر إعادة ضبط التقدم (اختياري) -->
+    <footer class="relative z-10 border-t border-gold-500/15 mt-16 py-6 text-center text-xs text-gold-200/45">
+        <p class="font-serif text-sm text-gold-300/70 mb-1">صُنع بكل عنايةٍ وتفاصيل خاصة من أجل لولو</p>
+        <button onclick="resetProgress()" class="underline hover:text-gold-300 transition mt-1">إعادة بدء رحلة الاستكشاف</button>
+    </footer>
+
+    <script>
+        /* =========================================================
+           1. إدارة الحالة والتقدم المحفوظ محليًا (LocalStorage)
+        ========================================================= */
+        const STORAGE_KEY = 'lulu_secret_worlds_progress_v1';
+        let state = {
+            discovered: {
+                box: false,
+                stars: false,
+                time: false,
+                letters: false,
+                library: false,
+                moments: false,
+                door: false
+            },
+            momentIndex: 0
+        };
+
+        // تحميل التقدم المحفوظ
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                }
+            } catch (e) {
+                console.warn('تعذر قراءة التخزين المحلي', e);
+            }
+            updateProgressUI();
+        }
+
+        // حفظ التقدم
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('تعذر الحفظ المحلي', e);
+            }
+            updateProgressUI();
+        }
+
+        // تسجيل اكتشاف عالم معين
+        function markDiscovered(worldKey) {
+            if (!state.discovered[worldKey]) {
+                state.discovered[worldKey] = true;
+                playChimeSound(523.25); // نغمة اكتشاف لطيفة
+                saveState();
+            }
+        }
+
+        // تحديث واجهة شريط التقدم والشارات
+        function updateProgressUI() {
+            const keys = Object.keys(state.discovered);
+            const count = keys.filter(k => state.discovered[k]).length;
+            const percent = Math.round((count / keys.length) * 100);
+
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('progress-text').textContent = `${count}/${keys.length}`;
+
+            keys.forEach(key => {
+                const badge = document.getElementById(`badge-${key}`);
+                if (badge && state.discovered[key]) {
+                    badge.innerHTML = '<i class="fa-solid fa-check ml-1"></i> تم الاكتشاف';
+                    badge.className = 'text-xs px-3 py-1 rounded-full bg-gold-500/25 border border-gold-400/60 text-gold-200 font-medium';
+                }
+            });
+        }
+
+        function resetProgress() {
+            localStorage.removeItem(STORAGE_KEY);
+            state = {
+                discovered: { box: false, stars: false, time: false, letters: false, library: false, moments: false, door: false },
+                momentIndex: 0
+            };
+            location.reload();
+        }
+
+        /* =========================================================
+           2. المؤثرات الصوتية التفاعلية (Tone.js - بدون روابط خارجية)
+        ========================================================= */
+        let audioEnabled = false;
+        let synth = null;
+
+        async function toggleAudio() {
+            if (!audioEnabled) {
+                await Tone.start();
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.08, decay: 0.4, sustain: 0.2, release: 1.5 }
+                }).toDestination();
+                synth.volume.value = -12;
+                audioEnabled = true;
+                document.getElementById('sound-icon').className = 'fa-solid fa-volume-high text-gold-300 text-sm';
+                playChimeSound(659.25);
+            } else {
+                audioEnabled = false;
+                document.getElementById('sound-icon').className = 'fa-solid fa-volume-xmark text-sm';
+            }
+        }
+
+        function playChimeSound(freq = 440) {
+            if (!audioEnabled || !synth) return;
+            try {
+                synth.triggerAttackRelease([freq, freq * 1.25], '8n');
+            } catch (e) {}
+        }
+
+        /* =========================================================
+           3. التنقل السينمائي بين العوالم السبعة
+        ========================================================= */
+        const worldTitles = {
+            hub: 'خريطة العوالم السبعة',
+            box: 'صندوق أسراري...',
+            stars: 'سماءٌ تحمل نجمةً باسمكِ...',
+            time: 'تعود عقارب الزمن إلى الوراء...',
+            letters: 'أظرفٌ مختومة بالشمع الأحمر...',
+            library: 'مكتبة لولو الدافئة...',
+            moments: 'ألف لحظة وتفصيلة...',
+            door: 'الممر المؤدي إلى الباب السري...'
+        };
+
+        function switchWorld(worldId) {
+            const curtain = document.getElementById('cinematic-curtain');
+            const curtainText = document.getElementById('curtain-text');
+            curtainText.textContent = worldTitles[worldId] || 'جاري الانتقال...';
+
+            playChimeSound(392);
+            curtain.style.opacity = '1';
+
+            setTimeout(() => {
+                // إخفاء جميع الأقسام
+                document.querySelectorAll('.world-section').forEach(sec => {
+                    sec.classList.remove('active');
+                });
+
+                // إظهار القسم المطلوب
+                const target = document.getElementById(`world-${worldId}`);
+                if (target) target.classList.add('active');
+
+                // إظهار/إخفاء زر العودة للبوابة
+                const backBtn = document.getElementById('back-to-hub-btn');
+                if (worldId === 'hub') {
+                    backBtn.classList.add('hidden');
+                    backBtn.classList.remove('flex');
+                } else {
+                    backBtn.classList.remove('hidden');
+                    backBtn.classList.add('flex');
+                }
+
+                // تهيئة خاصة لبعض العوالم عند الدخول
+                if (worldId === 'stars') {
+                    initStarSky();
+                    markDiscovered('stars');
+                }
+                if (worldId === 'time') {
+                    markDiscovered('time');
+                }
+                if (worldId === 'moments') {
+                    markDiscovered('moments');
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                setTimeout(() => {
+                    curtain.style.opacity = '0';
+                }, 250);
+            }, 450);
+        }
+
+        /* =========================================================
+           4. منطق العالم 1: صندوق أسراري
+        ========================================================= */
+        const boxSecrets = [
+            { title: 'السر الأول: أثر الحضور', text: 'قبل أن أعرفكِ، كانت الأيام متشابهة بهدوئها؛ وحين حضرتِ، صار لكل تفصيلةٍ لونٌ مختلف.' },
+            { title: 'السر الثاني: الابتسامة الخفية', text: 'في كل مرةٍ تبتسمين فيها بعفوية، أشعر أن العالم لا يزال بخير وأن الطمأنينة حقيقة.' },
+            { title: 'السر الثالث: مكانكِ الثابت', text: 'مهما تغيّرت الفصول وتبدّلت الظروف، تبقين أنتِ الاستثناء الجميل الذي لا يتكرر.' },
+            { title: 'السر الرابع: دعوة صادقة', text: 'أخبّئ لكِ في كل صلاةٍ ودعاءٍ أمنيةً بأن يظل قلبكِ مطمئنًا ومُحاطًا بالفرح دائمًا.' }
+        ];
+
+        function checkBoxRiddle(answer) {
+            const feedback = document.getElementById('box-riddle-feedback');
+            if (answer === 'لولو') {
+                feedback.textContent = '';
+                document.getElementById('box-locked-view').classList.add('hidden');
+                document.getElementById('box-unlocked-view').classList.remove('hidden');
+                document.getElementById('box-golden-glow').style.opacity = '1';
+                markDiscovered('box');
+                playChimeSound(659.25);
+
+                const list = document.getElementById('secrets-list');
+                list.innerHTML = boxSecrets.map(s => `
+                    <div class="bg-obsidian/70 border border-gold-500/30 rounded-2xl p-5 hover:border-gold-400 transition">
+                        <h4 class="font-serif text-lg font-bold text-gold-300 mb-2"><i class="fa-solid fa-key text-xs ml-1.5"></i>${s.title}</h4>
+                        <p class="text-sm text-gold-100/85 leading-relaxed">${s.text}</p>
+                    </div>
+                `).join('');
+            } else {
+                feedback.textContent = 'ليست هذه الكلمة السرية.. فكّري بصاحبة هذا العالم!';
+                playChimeSound(220);
+            }
+        }
+
+        /* =========================================================
+           5. منطق العالم 2: نجمة باسمكِ (Three.js 3D Interactive Sky)
+        ========================================================= */
+        let starSceneInitialized = false;
+        let luluStarMesh = null;
+        let starCamera = null;
+
+        function initStarSky() {
+            if (starSceneInitialized) return;
+            const container = document.getElementById('star-canvas-container');
+            if (!container) return;
+
+            starSceneInitialized = true;
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x080507, 0.015);
+
+            const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 35;
+            starCamera = camera;
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // خلفية نجوم صغيرة بعيدة
+            const bgGeo = new THREE.BufferGeometry();
+            const bgCount = 900;
+            const bgPos = new Float32Array(bgCount * 3);
+            for (let i = 0; i < bgCount * 3; i++) {
+                bgPos[i] = (Math.random() - 0.5) * 140;
+            }
+            bgGeo.setAttribute('position', new THREE.BufferAttribute(bgPos, 3));
+            const bgMat = new THREE.PointsMaterial({ color: 0xfbf5d9, size: 0.25, transparent: true, opacity: 0.7 });
+            const bgStars = new THREE.Points(bgGeo, bgMat);
+            scene.add(bgStars);
+
+            // النجوم التفاعلية القابلة للضغط
+            const interactiveStarsData = [
+                { name: '★ نجمة لولو', msg: 'هذه النجمة سُمّيت باسمكِ؛ لأنكِ تضيئين في العتمة دون أن تطلبي من أحدٍ أن يلتفت إليكِ.', pos: [0, 2, 8], color: 0xffd700, size: 1.15, isLulu: true },
+                { name: 'نجمة السكينة', msg: 'في حضوركِ يهدأ كل صخب، وتصبح التفاصيل البسيطة كافية لإسعاد اليوم بأكمله.', pos: [-11, 6, 2], color: 0xf5e4a3, size: 0.7 },
+                { name: 'نجمة الوفاء', msg: 'بعض القلوب تشبه النجوم القطبية، ثابتةٌ لا تغيّر مكانها مهما تبدّلت السماء.', pos: [12, 5, 0], color: 0xe2b83b, size: 0.75 },
+                { name: 'نجمة الذكرى', msg: 'كل لحظةٍ جميلة جمعتنا محفوظة هنا كنقطة ضوء لا تنطفئ أبدًا.', pos: [-8, -6, 5], color: 0xffb6c1, size: 0.65 },
+                { name: 'نجمة الأمل', msg: 'أتمنى لكِ أيامًا تشبه نقاء قلبكِ، ومستقبلًا مليئًا بالخير والدهشة الجميلة.', pos: [10, -5, 4], color: 0xfbf5d9, size: 0.7 },
+                { name: 'نجمة الرقة', msg: 'لطفكِ في الحديث واهتمامكِ بالتفاصيل الصغيرة هو أجمل ما يميز روحكِ.', pos: [0, -8, 2], color: 0xd4af37, size: 0.68 }
+            ];
+
+            const clickableMeshes = [];
+            const linePoints = [];
+
+            interactiveStarsData.forEach(data => {
+                const geo = new THREE.SphereGeometry(data.size, 24, 24);
+                const mat = new THREE.MeshBasicMaterial({ color: data.color });
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.position.set(...data.pos);
+                mesh.userData = data;
+
+                // هالة حول النجمة
+                const haloGeo = new THREE.SphereGeometry(data.size * 1.8, 16, 16);
+                const haloMat = new THREE.MeshBasicMaterial({ color: data.color, transparent: true, opacity: 0.22 });
+                const halo = new THREE.Mesh(haloGeo, haloMat);
+                mesh.add(halo);
+
+                scene.add(mesh);
+                clickableMeshes.push(mesh);
+                linePoints.push(new THREE.Vector3(...data.pos));
+
+                if (data.isLulu) luluStarMesh = mesh;
+            });
+
+            // خطوط كوكبة تربط النجوم
+            const lineGeo = new THREE.BufferGeometry().setFromPoints(linePoints);
+            const lineMat = new THREE.LineBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.25 });
+            const constellationLine = new THREE.Line(lineGeo, lineMat);
+            scene.add(constellationLine);
+
+            // التحكم بالكاميرا (Mouse & Touch)
+            let isDragging = false;
+            let prevX = 0, prevY = 0;
+            let rotY = 0, rotX = 0;
+
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2();
+
+            function handleSelect(clientX, clientY) {
+                const rect = renderer.domElement.getBoundingClientRect();
+                mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+                mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObjects(clickableMeshes);
+                if (intersects.length > 0) {
+                    const selected = intersects[0].object.userData;
+                    showStarMessage(selected);
+                    playChimeSound(selected.isLulu ? 783.99 : 587.33);
+                }
+            }
+
+            renderer.domElement.addEventListener('mousedown', e => {
+                isDragging = true;
+                prevX = e.clientX;
+                prevY = e.clientY;
+                handleSelect(e.clientX, e.clientY);
+            });
+            window.addEventListener('mouseup', () => isDragging = false);
+            window.addEventListener('mousemove', e => {
+                if (!isDragging) return;
+                rotY += (e.clientX - prevX) * 0.005;
+                rotX += (e.clientY - prevY) * 0.005;
+                prevX = e.clientX;
+                prevY = e.clientY;
+            });
+
+            // دعم اللمس للهواتف
+            renderer.domElement.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    prevX = e.touches[0].clientX;
+                    prevY = e.touches[0].clientY;
+                    handleSelect(prevX, prevY);
+                }
+            }, { passive: true });
+            renderer.domElement.addEventListener('touchend', () => isDragging = false);
+            renderer.domElement.addEventListener('touchmove', e => {
+                if (!isDragging || e.touches.length !== 1) return;
+                rotY += (e.touches[0].clientX - prevX) * 0.006;
+                rotX += (e.touches[0].clientY - prevY) * 0.006;
+                prevX = e.touches[0].clientX;
+                prevY = e.touches[0].clientY;
+            }, { passive: true });
+
+            // التجاوب مع تغيير حجم الشاشة
+            window.addEventListener('resize', () => {
+                if (!container.clientWidth) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            // حلقة التحريك
+            let clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsed = clock.getElapsedTime();
+
+                bgStars.rotation.y += 0.0006;
+                scene.rotation.y += (rotY - scene.rotation.y) * 0.08;
+                scene.rotation.x += (rotX - scene.rotation.x) * 0.08;
+
+                if (luluStarMesh) {
+                    const pulse = 1 + Math.sin(elapsed * 3) * 0.15;
+                    luluStarMesh.scale.set(pulse, pulse, pulse);
+                }
+
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        function showStarMessage(data) {
+            document.getElementById('star-name-badge').innerHTML = `<i class="fa-solid fa-star ml-1"></i> ${data.name}`;
+            document.getElementById('star-message-text').textContent = data.msg;
+        }
+
+        function focusLuluStar() {
+            if (luluStarMesh) {
+                showStarMessage(luluStarMesh.userData);
+                playChimeSound(783.99);
+            }
+        }
+
+        /* =========================================================
+           6. منطق العالم 3: لو عاد الزمن
+        ========================================================= */
+        const timeEras = [
+            {
+                subtitle: 'المحطة الأولى • البداية',
+                title: 'حين التقى الوقت بكِ',
+                message: 'لو عاد الزمن إلى تلك اللحظة الأولى، لاخترتُ الطريق ذاته، والخطوات ذاتها، فقط لأصل إلى اللحظة التي عرفتُكِ فيها. بعض الأشخاص لا يمرّون في الوقت، بل يصنعون للوقت معنى.',
+                quote: '«الوقت معكِ لا يُقاس بالساعات، بل بمدى الطمأنينة التي يتركها في القلب.»',
+                hourDeg: 0,
+                minDeg: 45
+            },
+            {
+                subtitle: 'المحطة الثانية • الفرح العفوي',
+                title: 'أول ضحكةٍ أضاءت المكان',
+                message: 'أتذكر كيف تغيّر إيقاع اليوم عندما ضحكتِ من قلبكِ؛ كأن اللحظة توقفت قليلًا لتحتفظ بذلك الصوت وذلك الصفاء. لو عاد الزمن، لجمعتُ كل ضحكاتكِ في صندوقٍ من ذهب.',
+                quote: '«بعض اللحظات قصيرة، لكن أثرها يمتد لعمرٍ كامل.»',
+                hourDeg: 75,
+                minDeg: 180
+            },
+            {
+                subtitle: 'المحطة الثالثة • السكينة',
+                title: 'أيام الهدوء والحديث الطويل',
+                message: 'في تلك الأوقات الهادئة التي نتحدث فيها بلا تكلّف، أدركتُ أن القرب الحقيقي هو أن تشعر بالأمان وأنت على طبيعتك تمامًا. شكرًا لأنكِ مساحةُ سلامٍ نادرة.',
+                quote: '«أجمل الأيام هي التي تمرّ بخفةٍ ودفء دون أن نشعر بعقارب الساعة.»',
+                hourDeg: 150,
+                minDeg: 290
+            },
+            {
+                subtitle: 'المحطة الرابعة • الحاضر',
+                title: 'هذه اللحظة التي تقرئين فيها الآن',
+                message: 'الآن، وأنتِ تتصفحين هذا العالم المصنوع لأجلكِ، تذكّري أن هناك من اهتم بأدق التفاصيل فقط ليرى الدهشة الجميلة في عينيكِ.',
+                quote: '«الحاضر بكِ أجمل من كل ما مضى.»',
+                hourDeg: 240,
+                minDeg: 90
+            },
+            {
+                subtitle: 'المحطة الخامسة • المستقبل',
+                title: 'الغد الذي ينتظركِ بكل خير',
+                message: 'لو تقدّم بنا الزمن سنواتٍ طويلة، فستظل أمنيتي لكِ ثابتة: أن تتحقق أحلامكِ، وأن يرافقكِ التوفيق أينما حللتِ، وأن تظلي دائمًا لولو التي نعرفها ونحبها.',
+                quote: '«القادم أجمل ما دمتِ بخير.»',
+                hourDeg: 330,
+                minDeg: 360
+            }
+        ];
+
+        function selectTimeEra(index) {
+            const era = timeEras[index];
+            if (!era) return;
+
+            playChimeSound(440 + index * 55);
+            document.getElementById('clock-hour-hand').style.transform = `rotate(${era.hourDeg}deg)`;
+            document.getElementById('clock-minute-hand').style.transform = `rotate(${era.minDeg}deg)`;
+
+            document.getElementById('time-era-subtitle').textContent = era.subtitle;
+            document.getElementById('time-era-title').textContent = era.title;
+            document.getElementById('time-era-message').textContent = era.message;
+            document.getElementById('time-era-quote').textContent = era.quote;
+
+            // تحديث الأزرار
+            document.querySelectorAll('.era-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = 'era-btn px-3.5 py-1.5 rounded-full text-xs border border-gold-500/40 bg-gold-500 text-obsidian font-bold transition';
+                } else {
+                    btn.className = 'era-btn px-3.5 py-1.5 rounded-full text-xs border border-gold-500/30 bg-burgundy-950/70 text-gold-200 hover:border-gold-400 transition';
+                }
+            });
+        }
+
+        /* =========================================================
+           7. منطق العالم 4: رسائل لم تُرسل
+        ========================================================= */
+        const unsentLetters = [
+            {
+                title: 'كلام لم أقله لكِ',
+                icon: 'fa-feather-pointed',
+                body: 'أحيانًا يعجز الكلام العادي عن وصف التقدير الحقيقي الذي أحمله لكِ في قلبي.\n\nأردتُ أن أخبركِ أن وجودكِ يصنع فارقًا هادئًا وعميقًا في أيامي، وأنني ممتنٌ لكل مرةٍ كنتِ فيها سندًا، أو كلمةً طيبة، أو حضورًا يبعث على الارتياح.'
+            },
+            {
+                title: 'حين أشتاق إليكِ',
+                icon: 'fa-moon',
+                body: 'حين يمرّ الوقت دون حديثكِ، أجد نفسي أسترجع تفاصيلكِ الصغيرة: نبرة صوتكِ، طريقتكِ في اختيار الكلمات، وهدوءكِ الذي يشبه نسيم الليل.\n\nالاشتياق إليكِ ليس حزنًا، بل هو دليلٌ على أنكِ تتركين أثرًا لا يُمحى أينما كنتِ.'
+            },
+            {
+                title: 'أشياء أحبها فيكِ',
+                icon: 'fa-sparkles',
+                body: 'أحبُّ نقاء قلبكِ الذي يظهر في أبسط المواقف، وأحبُّ احترامكِ للآخرين، وذوقكِ الرفيع، وابتسامتكِ التي تسبق كلماتكِ.\n\nأحبُّ أنكِ حقيقية، لا تتصنّعين، ولا تشبهين أحدًا إلا نفسكِ.'
+            },
+            {
+                title: 'اعتذار من القلب',
+                icon: 'fa-heart',
+                body: 'إن مرّ يومٌ قصّرتُ فيه دون قصد، أو لم أعبّر فيه بالطريقة التي تليق بمكانتكِ، فهذا اعتذارٌ صادق من القلب.\n\nقدركِ عندي أكبر من أي سهو، ورضاكِ وابتسامتكِ هما الأهم دائمًا.'
+            },
+            {
+                title: 'أمنيات أخبئها لكِ',
+                icon: 'fa-star',
+                body: 'أخبّئ لكِ أمنياتٍ كثيرة: أن يرزقكِ الله راحة البال، وأن يفتح لكِ أبواب الخير والسعادة، وأن يبعد عن قلبكِ كل قلقٍ أو تعب.\n\nأتمنى أن تري نفسكِ دائمًا كما أراكِ: إنسانةً استثنائية تستحق أجمل ما في الحياة.'
+            }
+        ];
+
+        function renderEnvelopes() {
+            const grid = document.getElementById('envelopes-grid');
+            grid.innerHTML = unsentLetters.map((letter, idx) => `
+                <div onclick="openLetterModal(${idx})" class="glass-card rounded-2xl p-6 cursor-pointer group relative overflow-hidden border-gold-500/30 hover:border-gold-400 transition-all duration-500 hover:-translate-y-1.5 flex flex-col items-center text-center">
+                    <!-- تصميم الظرف -->
+                    <div class="w-full h-36 rounded-xl bg-gradient-to-b from-burgundy-900 to-obsidian border border-gold-500/30 relative flex items-center justify-center mb-5 overflow-hidden">
+                        <!-- خطوط الظرف -->
+                        <div class="absolute inset-x-0 top-0 h-16 border-b border-gold-500/25 bg-burgundy-800/30 rounded-b-[50%]"></div>
+                        <!-- الختم الشمعي الأحمر -->
+                        <div class="relative z-10 w-14 h-14 rounded-full bg-gradient-to-br from-rose-700 via-burgundy-800 to-obsidian border-2 border-gold-400/70 shadow-[0_0_20px_rgba(190,18,60,0.6)] flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fa-solid ${letter.icon} text-gold-300 text-lg"></i>
+                        </div>
+                    </div>
+                    <span class="text-[11px] text-gold-400 mb-1">ظرف مختوم #${idx + 1}</span>
+                    <h3 class="font-serif text-2xl font-bold text-gold-100 group-hover:text-gold-300 transition">${letter.title}</h3>
+                    <p class="text-xs text-gold-200/60 mt-2">اضغطي لكسر الختم وقراءة الرسالة</p>
+                </div>
+            `).join('');
+        }
+
+        function openLetterModal(idx) {
+            const letter = unsentLetters[idx];
+            if (!letter) return;
+            document.getElementById('modal-letter-title').textContent = letter.title;
+            document.getElementById('modal-letter-body').textContent = letter.body;
+
+            const modal = document.getElementById('letter-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            playChimeSound(587.33);
+            markDiscovered('letters');
+        }
+
+        function closeLetterModal() {
+            const modal = document.getElementById('letter-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* =========================================================
+           8. منطق العالم 5: مكتبة لولو
+        ========================================================= */
+        const libraryBooks = [
+            {
+                title: 'ملامح النور',
+                chapter: 'الفصل الأول • تأملات أدبية',
+                color: 'from-burgundy-800 to-obsidian',
+                content: 'في ركنٍ هادئ من هذا العالم، هناك أرواحٌ تشبه الكتب النادرة؛ كلما اقتربتَ منها اكتشفتَ لغةً أكثر رقة، ومعانيَ لا تُشبه ضجيج العابرين. أنتِ يا لولو تشبهين تلك الصفحات التي يُعاد قراءتها بشغفٍ في كل مرة.'
+            },
+            {
+                title: 'حكاية اسمٍ جميل',
+                chapter: 'الفصل الثاني • معنى الاسم',
+                color: 'from-[#3b1219] to-obsidian',
+                content: 'للأسماء نصيبٌ من أصحابها، واسم «لولو» يحمل في حروفه خفّة اللؤلؤ وبريقه الهادئ. اللؤلؤ لا يصنع ضجيجًا في أعماق البحر، لكنه حين يظهر يأسر الأنظار بنقائه وفرادته.'
+            },
+            {
+                title: 'دفء التفاصيل',
+                chapter: 'الفصل الثالث • رسالة قصيرة',
+                color: 'from-[#2b180a] to-obsidian',
+                content: 'الحياة ليست بالأحداث الكبرى وحدها، بل بتلك التفاصيل الصغيرة التي تمرّ كالنسيم: سؤالٌ مطمئن، ابتسامةٌ صادقة، وقلبٌ يتذكر من يحب. شكرًا لأنكِ تتقنين فنّ التفاصيل الجميلة.'
+            },
+            {
+                title: 'حديقة الهدوء',
+                chapter: 'الفصل الرابع • ختام الرف',
+                color: 'from-burgundy-900 to-obsidian',
+                content: 'كلما شعرتِ بتعب الأيام، تذكّري أن لكِ هنا مكتبةً دافئة، وملاذًا صُنع ليكون مساحةً هادئة تذكّركِ بقيمتكِ ومكانتكِ التي لا تتبدل.'
+            }
+        ];
+
+        function renderBookshelf() {
+            const shelf = document.getElementById('bookshelf-grid');
+            shelf.innerHTML = libraryBooks.map((book, idx) => `
+                <button onclick="openBook(${idx})" class="group text-right rounded-xl p-4 bg-gradient-to-b ${book.color} border-2 border-gold-500/40 hover:border-gold-300 shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between min-h-[150px] relative overflow-hidden">
+                    <div class="w-full h-1 bg-gold-400/50 rounded-full mb-2"></div>
+                    <div>
+                        <span class="text-[10px] text-gold-400 block mb-1">مجلد 0${idx + 1}</span>
+                        <h4 class="font-serif text-lg sm:text-xl font-bold text-gold-100 group-hover:text-gold-300 leading-snug">${book.title}</h4>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-gold-300/70 mt-3 pt-2 border-t border-gold-500/20">
+                        <span>اقرئي</span>
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function openBook(idx) {
+            const book = libraryBooks[idx];
+            if (!book) return;
+            document.getElementById('book-title').textContent = `كتاب: ${book.title}`;
+            document.getElementById('book-chapter').textContent = book.chapter;
+            document.getElementById('book-content').textContent = book.content;
+            playChimeSound(493.88);
+            markDiscovered('library');
+        }
+
+        /* =========================================================
+           9. منطق العالم 6: ألف لحظة (بدون تكرار)
+        ========================================================= */
+        const uniqueMoments = [
+            'أحبُّ الطريقة التي يهدأ بها المكان بمجرد حضوركِ، وكأنكِ تملكين قدرةً خفية على ترتيب الفوضى بلطف.',
+            'أحبُّ عفويتكِ حين تتحدثين عن الأشياء التي تحبينها، وكيف تلمع عيناكِ بالحماس الصادق.',
+            'أحبُّ رقيّكِ في التعامل مع أبسط المواقف، واختياركِ للكلمات التي تجبر الخاطر دون تكلّف.',
+            'أحبُّ تلك اللحظة التي تضحكين فيها من قلبكِ، فتُعدين من حولكِ بالفرح.',
+            'أحبُّ ذوقكِ الخاص في اختيار التفاصيل، سواء في الألوان أو الكلمات أو الهدايا.',
+            'أحبُّ هدوءكِ حين يفقد الآخرون صبرهم، واتزانكِ الذي يمنح من حولكِ شعورًا بالأمان.',
+            'أحبُّ اهتمامكِ الصادق بمن حولكِ، وتذكّركِ لتفاصيل قد ينساها الجميع.',
+            'أحبُّ حضوركِ الخفيف على القلب؛ حضورٌ لا يثقل على أحد بل يترك أثرًا طيبًا.',
+            'أحبُّ طيبتكِ الواضحة التي لا تحتاج إلى مقدمات أو تبرير.',
+            'أحبُّ طريقتكِ في تحويل اللحظات العادية إلى ذكريات تستحق أن تُروى.',
+            'أحبُّ ثباتكِ على مبادئكِ وأخلاقكِ الجميلة في كل الظروف.',
+            'أحبُّ أنكِ تشبهين نفسكِ فقط، ولا تحاولين تقليد أحد.'
+        ];
+
+        function nextMoment() {
+            state.momentIndex = (state.momentIndex + 1) % uniqueMoments.length;
+            const textEl = document.getElementById('moment-text');
+            const counterEl = document.getElementById('moment-counter');
+
+            textEl.style.opacity = '0';
+            playChimeSound(523.25);
+
+            setTimeout(() => {
+                textEl.textContent = `«${uniqueMoments[state.momentIndex]}»`;
+                counterEl.textContent = `اللحظة ${state.momentIndex + 1} من ${uniqueMoments.length}`;
+                textEl.style.opacity = '1';
+                saveState();
+            }, 220);
+        }
+
+        /* =========================================================
+           10. منطق العالم 7: الباب الذي لا يفتحه سواكِ
+        ========================================================= */
+        let doorOpened = false;
+
+        function illuminateDoor() {
+            const light = document.getElementById('corridor-light');
+            if (light) light.style.opacity = '1';
+        }
+
+        function openFinalDoor() {
+            if (doorOpened) return;
+            doorOpened = true;
+            illuminateDoor();
+
+            const frame = document.getElementById('final-door-frame');
+            frame.classList.add('door-opened');
+
+            const status = document.getElementById('door-status-text');
+            status.innerHTML = '<i class="fa-solid fa-crown text-gold-400 ml-1"></i> انفتح الباب لكِ وحدكِ يا لولو.. شكرًا لأنكِ هنا.';
+            status.classList.add('text-gold-200', 'font-bold');
+
+            playChimeSound(659.25);
+            setTimeout(() => playChimeSound(783.99), 300);
+            markDiscovered('door');
+        }
+
+        /* =========================================================
+           11. جزيئات الخلفية الذهبية والتهيئة عند التحميل
+        ========================================================= */
+        function createAmbientParticles() {
+            const container = document.getElementById('ambient-particles');
+            for (let i = 0; i < 24; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'sparkle-dot absolute rounded-full bg-gold-300';
+                const size = Math.random() * 3 + 1.5;
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                dot.style.left = `${Math.random() * 100}%`;
+                dot.style.top = `${Math.random() * 100}%`;
+                dot.style.setProperty('--duration', `${Math.random() * 4 + 3}s`);
+                dot.style.setProperty('--delay', `${Math.random() * 3}s`);
+                container.appendChild(dot);
+            }
+        }
+
+        window.onload = function () {
+            loadState();
+            createAmbientParticles();
+            renderEnvelopes();
+            renderBookshelf();
+
+            // استعادة آخر لحظة في قسم ألف لحظة
+            const textEl = document.getElementById('moment-text');
+            const counterEl = document.getElementById('moment-counter');
+            if (textEl && counterEl) {
+                textEl.textContent = `«${uniqueMoments[state.momentIndex]}»`;
+                counterEl.textContent = `اللحظة ${state.momentIndex + 1} من ${uniqueMoments.length}`;
+            }
+        };
+    </script>
+</body>
+</html>
